@@ -1,1 +1,1 @@
-Welcome to the TOW_Core wiki!
+Welcome to the The Old World Wiki.
