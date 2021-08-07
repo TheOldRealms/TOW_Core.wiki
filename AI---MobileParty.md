@@ -5,7 +5,7 @@
 
 
 # Party Component
-## Creation
+### Creation
 
 # Campaign Behavior
 
