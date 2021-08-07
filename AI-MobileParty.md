@@ -1,4 +1,4 @@
-# WIP
+#WIP
 
 The data system for MobileParty AI revolves primarily around inheritance from two classes: CampaignBehaviorBase and PartyComponent.
 
