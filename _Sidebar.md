@@ -5,12 +5,12 @@
    * [Agent](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-Agent)
    * Formation
    * Team
+   * [Decision Utility System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
+   * [Casting Behavior System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-CastingUtility)
 2. Campaign AI
    * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty)
    * Clan
    * Kingdom
-3. [ Decision Utility System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
-   * [Casting Utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-CastingUtility)
 
 ## Campaign
 1. [CampaignBehaviorBase](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base)
