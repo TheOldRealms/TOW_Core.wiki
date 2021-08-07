@@ -3,12 +3,15 @@ Welcome to the The Old World Wiki.
 This will be the storage for all of our code related knowledge that we have accumulated during research and experimentation. The primary purpose is to record information learned about the operating principles of the scripts in Bannerlord, common pitfalls as well as provide architectural or design overviews of patterns used in our own project.
 
 ### 
-1. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#how-to-edit)
-1. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#naming)
+1. [How to edit](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#how-to-edit)
+2. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#naming)
+3. [Adding pages](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#adding-pages)
 
 # How to edit
 
 Please refer to the [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links) for hints on how to edit this wiki and format your pages.
+
+
 
 # Naming 
 
@@ -21,6 +24,8 @@ The _**category**_ should refer to the general technical topic for a group of it
 The _**name**_ should refer to whatever is the primary object of discussion on the page in question. For example "MobileParty".
 
 The resulting page name would be "AI MobileParty".
+
+
 
 # Adding pages
 
