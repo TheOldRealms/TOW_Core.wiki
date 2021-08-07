@@ -4,8 +4,9 @@
 
 # Party Component
 
-### Party creation`
+### Party creation
+
 
 # Campaign Behavior
 
-# 
+###
