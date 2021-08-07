@@ -9,8 +9,8 @@
    * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI---MobileParty)
    * Clan
    * Kingdom
-3. [Utility Decision System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
-   * [Casting utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
+3. [ Decision Utility System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
+   * [Casting Utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
 
 ## Other
 1. [Example Entry](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
