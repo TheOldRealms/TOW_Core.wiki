@@ -10,7 +10,7 @@
    * Clan
    * Kingdom
 3. [ Decision Utility System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
-   * [Casting Utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
+   * [Casting Utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-CastingUtility)
 
 ## Other
 1. [Example Entry](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
