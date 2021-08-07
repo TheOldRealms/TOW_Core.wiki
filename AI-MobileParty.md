@@ -20,4 +20,7 @@ Either of the two should be used in conjunction with the ticking mechanisms from
 
 
 #Control mechanisms
-## 
+
+## MobilePartyAI
+
+## PartyThinkParams
