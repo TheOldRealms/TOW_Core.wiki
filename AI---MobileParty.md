@@ -2,10 +2,9 @@
 
 # Overview
 
-
-
 # Party Component
-### Creation
+
+### Party creation
 
 # Campaign Behavior
 
