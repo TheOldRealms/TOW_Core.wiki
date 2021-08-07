@@ -27,7 +27,7 @@ For adding new pages please follow the suggested order of operations:
 
 ```[Name here](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Category-Name```
 
-3. Finish editing. Make sure that the link is ok.
+3. Finish editing. Make sure that the link was formatted correctly.
 4. By clicking the newly created link, you will automatically be taken to a page with the correct heading.
 
 This will assure that you always create pages that are linked to the sidebar. If you rename the page after creation, please edit the link as page links are associated to page names.
