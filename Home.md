@@ -10,11 +10,11 @@ Please refer to the [Markdown Cheatsheet](https://github.com/adam-p/markdown-her
 
 WIP. Please make more suggestions.
 
-Page names should consist of two parts: **category** and **name**. This will make the resulting links predictable and easier to manage.
+Page names should consist of two parts: _**category**_ and _**name**_. This will make the resulting links predictable and easier to manage.
 
-The **category** should refer to the general technical topic for a group of items. For example "AI".
+The _**category**_ should refer to the general technical topic for a group of items. For example "AI".
 
-The **name** should refer to whatever is the primary object of discussion on the page in question. For example "MobileParty".
+The _**name**_ should refer to whatever is the primary object of discussion on the page in question. For example "MobileParty".
 
 The resulting page name would be "AI MobileParty".
 
