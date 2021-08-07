@@ -1,3 +1,5 @@
+#WIP
+
 The data system for MobileParty AI revolves primarily around inheritance from two classes: CampaignBehaviorBase and PartyComponent.
 
 Control of the MobileParty behavior can be managed with either direct control commands in the PartyAI class or using utility system provided through the PartyThinkParams available through the HourlyTickPartyAI campaign event.
