@@ -4,7 +4,7 @@
    * Formation
    * Team
 2. Campaign AI
-   * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI---MobilePartym)
+   * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI---MobileParty)
    * Clan
    * Kingdom
 3. [Utility Decision System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
