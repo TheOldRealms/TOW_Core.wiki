@@ -1,13 +1,13 @@
 ## AI
 1. Mission AI
-   * [Agent](https://www.google.com)
+   * [Agent](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-Agent)
    * Formation
    * Team
 2. Campaign AI
-   * [MobileParty](https://www.google.com)
+   * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI---MobilePartym)
    * Clan
    * Kingdom
-3. [Utility Decision System](https://www.google.com)
-   * [Casting utility system](https://www.google.com)
+3. [Utility Decision System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
+   * [Casting utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
 ## Other
-1. [Example Entry](https://www.google.com)
+1. [Example Entry](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
