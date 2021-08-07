@@ -1,3 +1,3 @@
-### AI
+## AI
 
-### Other
+## Other
