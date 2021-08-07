@@ -12,5 +12,9 @@
 3. [ Decision Utility System](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-DecisionUtility)
    * [Casting Utility system](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-CastingUtility)
 
+## Campaign
+1. CampaignBehaviorBase
+2. [CampaignEvents](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Events)
+
 ## Other
 1. [Example Entry](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
