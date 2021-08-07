@@ -18,3 +18,16 @@ The _**name**_ should refer to whatever is the primary object of discussion on t
 
 The resulting page name would be "AI MobileParty".
 
+# Adding pages
+
+For adding new pages please follow the suggested order of operations:
+
+1. Edit the [Sidebar](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/_Sidebar/_edit)
+2. Add the page under the appropriate category by using the format
+
+```[Name here](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Category-Name```
+
+3. Finish editing. Make sure that the link is ok.
+4. By clicking the newly created link, you will automatically be taken to a page with the correct heading.
+
+This will assure that you always create pages that are linked to the sidebar. If you rename the page after creation, please edit the link as page links are associated to page names.
