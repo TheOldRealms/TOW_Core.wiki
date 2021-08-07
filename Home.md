@@ -3,7 +3,8 @@ Welcome to the The Old World Wiki.
 This will be the storage for all of our code related knowledge that we have accumulated during research and experimentation. The primary purpose is to record information learned about the operating principles of the scripts in Bannerlord, common pitfalls as well as provide architectural or design overviews of patterns used in our own project.
 
 ### 
-1. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home/#naming)
+1. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#how-to-edit)
+1. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#naming)
 
 # How to edit
 
