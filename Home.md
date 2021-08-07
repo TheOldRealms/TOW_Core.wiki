@@ -7,11 +7,15 @@ This will be the storage for all of our code related knowledge that we have accu
 2. [Naming](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#naming)
 3. [Adding pages](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Home#adding-pages)
 
+
+
 # How to edit
+Please refer to the [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links) for more hints on how to edit this wiki and format your pages.
 
-Please refer to the [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links) for hints on how to edit this wiki and format your pages.
+### Formatting rules
+In general, keep paragraphs separated with 3 newlines. 
 
-
+Sections can be separated with 1 newline.
 
 # Naming 
 
