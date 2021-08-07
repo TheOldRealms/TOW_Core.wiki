@@ -1,12 +1,15 @@
+The data system for MobileParty AI revolves primarily around inheritance from two classes: "CampaignBehavior" and "PartyComponent".
+
 ### Table of Contents
 
-# Overview
 
-# Party Component
+
+# Data objects
+
+## Party Component
 
 ### Party creation
 
-
-# Campaign Behavior
+## Campaign Behavior
 
 ###
