@@ -4,4 +4,4 @@ This will be the storage for all of our code related knowledge that we have accu
 
 # How to edit
 
-Please refer to the [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links) for ideas on how to format your pages and edit this wiki.
+Please refer to the [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links) for hints on how to edit this wiki and format your pages.
