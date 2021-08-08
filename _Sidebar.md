@@ -13,7 +13,7 @@
    * Kingdom
 
 ## Campaign
-1. [CampaignBehaviorBase](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base)
+1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
 
 
 ## Other
