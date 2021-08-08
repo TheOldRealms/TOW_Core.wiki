@@ -1,33 +1,34 @@
-The system for MobileParty AI revolves primarily around from two types of objects derived from: CampaignBehaviorBase and PartyComponent.
+The system for MobileParty AI primarily revolves objects derived from CampaignBehaviorBase and PartyComponent.
 
-Control of the MobileParty behavior can be managed with either direct control commands in the PartyAI class or using utility system provided through the PartyThinkParams available through the HourlyTickPartyAI campaign event.
+Control of  MobileParty behavior can be managed with either direct control commands in the PartyAI class or using utility system provided through the PartyThinkParams, accessible through the HourlyTickPartyAI campaign event.
 Either of the two should be used in conjunction with the ticking mechanisms available through [CampaignEvents](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base#campaignevents).
 
 # TODO: Add diagram overview
 
 # Campaign Behavior
-All of the behaviors relating to a type of MobileParty should be stored as part of a single [CampaignBehavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior).
+All of the behaviors relating to a specific type of MobileParty should be stored as part of a single [CampaignBehavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior).
 This is not required from a technical standpoint, but it should be considered a VERY strict recommendation.
-Separating the code for controlling a single type of party into a behavior class makes it easier to manage the complexity of the internal behaviors.
-It also makes it easier to add or remove the behavior as necessary as well as refactor the code.
+Separating the code for controlling a behavior into a class makes it easier to manage the complexity of the internal behaviors.
+It also makes it easier to toggle the behavior as necessary.
 
-Note that this differentiates depending on what sort of behavior we want to add.
-It is possible that we want to describe a behavior that will augment the already existing system for ALL parties.
+Note that this can change depending on what sort of behavior we want to add.
+It is possible that we need behaviors that will augment the already existing system for ALL parties.
 In that case we should create a separate CampaignBehavior for a specific type of party behavior we wish add into the game.
 
 
 
 # Party Component
-While the CampaignBehavior contains all the logic for deciding commands to be executed by the party, the PartyComponent contains data specific to the type of party.
+While the CampaignBehavior contains the logic for controlling the party, the PartyComponent contains data specific to that party type.
 Moreover, using a specific subclass of PartyComponent determines the type of the MobileParty for the purposes of behavior.
 
-Party components are all inherited from the PartyComponent class and MUST be present on the MobileParty.
+Party components are all inherited from the PartyComponent class and MUST be present in the MobileParty object.
 
 ````c#
 class CustomPartyComponent : PartyComponent
 ````
+
 The PartyComponent plays an important role in many of the CampaignBehaviors. 
-As mentioned above, it is the basis for detecting the type of party 
+As mentioned above, it is the basis for detecting the type of party.
 There are also important inheritors of this class used in many places by TaleWorlds CampaignBehaviors for calculating scores for the [PartyThinkParams](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty#partythinkparams).
 The different types supported by TaleWorlds are accessible as fields on the MobileParty object.
 
@@ -72,30 +73,47 @@ class MobileParty {
     ....
 }
 ````
-Therefore, if a party falls  into an existing category in terms of behavior, we should use one of the existing components in order to create our parties.
+If a party falls into an existing category in terms of behavior, we should use one of the existing components in order to create our parties.
 
-NB! The existing PartyComponents have internal constructors and therefore cannot be easily extended. Therefore if we need customized behavior of the existing types, we need to create them ourselves.
+_NB! The existing PartyComponents have internal constructors and therefore cannot be easily extended. Therefore if we need customized behavior of the existing types, we need to create them ourselves._
 
 ## Party creation
 Party creation is usually managed through static methods on the respective component. 
 These creation methods are responsible for both the initialization and creation of the party as well as the component itself, attaching the two together in the process.
 An example is available in any of the party components by TaleWorlds or in ChaosRaidingPartyComponent [#ref required].
 
-
+The component also contains all the initialization code which determines the party template (XML), size, clan etc.
+An example from ChaosRaidingPartyComponent.
+`````c#
+private void InitializeChaosRaidingParty(MobileParty mobileParty, int partySize)
+{
+    PartyTemplateObject chaosPartyTemplate = Campaign.Current.ObjectManager.GetObject<PartyTemplateObject>("chaos_cultists");
+    mobileParty.Party.MobileParty.InitializeMobileParty(chaosPartyTemplate, Portal.Position2D, 1f, troopNumberLimit: partySize);
+    mobileParty.ActualClan = Clan.All.ToList().Find(clan => clan.Name.ToString() == "Chaos Warriors");
+    mobileParty.Party.Owner = mobileParty.ActualClan.Leader;
+    mobileParty.HomeSettlement = Portal;
+    mobileParty.Aggressiveness = 2.0f;
+    mobileParty.Party.Visuals.SetMapIconAsDirty();
+    mobileParty.ItemRoster.Add(new ItemRosterElement(DefaultItems.Meat, MBRandom.RandomInt(partySize * 10, partySize * 20)));
+    mobileParty.SetPartyUsedByQuest(true);
+}
+`````
 
 # Control mechanisms
-We have two primary ways for controlling parties on the campaign map:
+We have two primary ways of controlling parties on the campaign map:
 the indirect way with PartyThinkParams and the more direct PartyAI class in conjunction with the MobileParty itself.
 
-Regardless of the method used, we will find that we need some sort of ticking method in order to regularly give and reassess commands for the party.
+Regardless of the method used, some sort of ticking method in needed in order to regularly give and reassess commands for the party.
+The easiest way to do this is registering to some type of event from [CampaignEvents](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base#campaignevents).
+
 
 ## PartyThinkParams
 
 PartyThinkParams is an object specific to a given MobileParty in the game. 
-Most parties are controlled using this mechanism.
+Most parties are controlled using this Class and the related ticking mechanism.
 The PartyThinkParams object is passed through all the CampaignBehaviors that have registered for the _AiHourlyTickEvent_.
 
-Most importantly, each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
+The object essentially amount to a list of utility scores for pairs of AIBehaviorTuple<AiBehavior, IMapPoint>.
 
 ```c# 
 public class PartyThinkParams
@@ -107,12 +125,10 @@ public class PartyThinkParams
     ...
 }
 ```
-
-This essentially amounts to a utility scores based system for pairs of AIBehaviorTuple<AiBehavior, IMapPoint>.
 AiBehavior denotes the considered behavior.
 IMapPoint a denotes a targeted object
 
-An example of how values can be added:
+Each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
 ````c#
     partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(settlement, AiBehavior.RaidSettlement)] = 0.6f;
     partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(mobileParty, AiBehavior.EscortParty)] = 0.9f;
