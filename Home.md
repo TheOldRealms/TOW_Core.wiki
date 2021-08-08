@@ -17,6 +17,10 @@ The suggested way is to clone the wiki using:
 ```
 git clone https://github.com/WarhammerTheOldWorld/TOW_Core.wiki.git
 ```
+Or the SSH equivalent:
+```
+git clone git@github.com:WarhammerTheOldWorld/TOW_Core.wiki
+```
 
 This will allow you to edit multiple pages in a single commit, meaning less revisions in total.
 Smaller modifications can still be done from the GitHub web ui.
