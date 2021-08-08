@@ -37,9 +37,8 @@ public class SubModule : MBSubModuleBase
 
 # Listening to campaign events
 
-The CampaignEvents class is usually the basis for registering listeners to CampaignEvents.
-It is usually done inside the RegisterEvents method which is part of the CampaignBehaviorBase.
-The AddBehavior override method from SubModule .
+The CampaignEvents class is usually the basis for registering listeners in a CampaignBehavior.
+It is usually done inside the RegisterEvents method which is part of the CampaignBehaviorBase abstraction.
 
 Here is an example for adding a listener that listens to daily ticks on a settlements.
 
@@ -57,11 +56,11 @@ public class YourNewCampaignBehavior : CampaignBehaviorBase {
     }
 }
 ````
-See the TaleWorlds class CampaignEvents to see the different events available for registration.
-All of them have different inputs which need to be available in the implementing method.
 
 Note that a specific settlement is never specified in the example above.
 This means that you will be listening to ticks on all settlements in the game.
 If you need the specify the behavior for a specific settlement or type of settlements, filter for them inside the method.
 This is necessary for all CampaignEvents.
 
+Look into the CampaignEvents class by TaleWorlds to see the different events available for registration.
+All of them have different inputs which need to be available in the implementing method.
