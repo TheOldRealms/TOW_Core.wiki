@@ -71,7 +71,7 @@ class MobileParty {
     ....
 }
 ````
-Therefore, if a party falls within the confines of a specific existing category in terms of behavior, we should use one of the existing components in order to create our parties.
+Therefore, if a party falls  into an existing category in terms of behavior, we should use one of the existing components in order to create our parties.
 
 NB! The existing PartyComponents have internal constructors and therefore cannot be easily extended. Therefore if we need customized behavior of the existing types, we need to create them ourselves.
 
