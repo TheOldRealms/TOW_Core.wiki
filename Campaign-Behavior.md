@@ -1,9 +1,9 @@
 A CampaignBehavior is a script that controls some aspect of the game on the Campaign map. 
-It can be anything ranging from enacting the results of discussions or engagements with settlements, to AI for controlling individual parties decisions.
+It can be anything, ranging from applying the effects of dialogues or engagements to controlling the AI for individual parties.
 The menu systems and prompts are usually controlled separately from [#missing reference]().
 
-It is usually implemented by [registering](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base#registering-for-ticks)
-listener methods for certain types of events and filtering to react on specific objects that appear in those event streams.
+CampaingBehaviors are usually implemented by [registering](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base#registering-for-ticks)
+listener methods for certain types of CampaignEvents and filtering to react on specific objects that appear in those event streams.
 
 
 
@@ -35,10 +35,10 @@ public class SubModule : MBSubModuleBase
 
 # Listening to campaign events
 
-The CampaignEvents class is usually the basis for registering listeners in a CampaignBehavior.
-It is usually done inside the RegisterEvents method which is part of the CampaignBehaviorBase abstraction.
+The CampaignEvents class is the static source object for registering listeners in a CampaignBehavior.
+It is used inside the RegisterEvents method which is part of the CampaignBehaviorBase abstraction.
 
-Here is an example for adding a listener that listens to daily ticks on a settlements.
+Here is an example for adding a listener that listens to daily ticks on settlements.
 
 ````c#
 public class YourNewCampaignBehavior : CampaignBehaviorBase {
