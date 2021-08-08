@@ -237,6 +237,7 @@ The reason for keeping the two separate in this document is, that for practical 
 However, it can be useful to know this when investigating some particular edge cases for party behaviors.
 
 ---
+
 The MobileParty itself extends many useful classes and can be used for all types of computations
 
 ````c#
@@ -249,10 +250,13 @@ The MobileParty itself extends many useful classes and can be used for all types
 ````
 
 ---
+
 The AiHourlyTickEvent is not a true "Hourly" tick event that ticks for every hour in the game.
 It is instead a PartialHourlyTickEvent which ticks as fast as possible, but AT MOST every hour.
 We should keep this in mind and try to avoid doing very expensive computations every tick.
+
 ---
+
 Due to the way that that the viewmodel checks for tracked parties, custom party components end up always tracked on creation.
 A simple way to bypass this is using:
 ````c#
