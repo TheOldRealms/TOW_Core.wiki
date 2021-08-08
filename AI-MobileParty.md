@@ -88,17 +88,62 @@ the indirect way with PartyThinkParams and the more direct PartyAI class in conj
 
 Regardless of the method used, we will find that we need some sort of ticking method in order to regularly give and reassess commands for the party.
 
-
 ## PartyThinkParams
 
 PartyThinkParams is an object specific to a given MobileParty in the game. 
 Most parties are controlled using this mechanism.
 The PartyThinkParams object is passed through all the CampaignBehaviors that have registered for the _AiHourlyTickEvent_.
 
-Most importantly, each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained withing PartyThinkParams as follows.
+Most importantly, each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
+
+```c# 
+public class PartyThinkParams
+{
+    ...
+    
+    public Dictionary<AIBehaviorTuple, float> AIBehaviorScores;
+    
+    ...
+}
+```
+
+This essentially amounts to a utility scores based system for pairs of AIBehaviorTuple<AiBehavior, IMapPoint>.
+AiBehavior denotes the considered behavior.
+IMapPoint a denotes a targeted object
+
+An example of how values can be added:
+````c#
+    partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(settlement, AiBehavior.RaidSettlement)] = 0.6f;
+    partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(mobileParty, AiBehavior.EscortParty)] = 0.9f;
+````
+_*NB!!! Be careful of which combinations you use when adding new scores. 
+While scores are recomputed every tick they are not removed! 
+If in the above example the "settlement" is a castle, it will cause crashes in some of the AI computations by Taleworlds!
+This is because only Villages can be raided in the game logic and will cause NullPointerExceptions when Raids are being evaluated for AI score calculations.*_
+
+Therefore we consider a large combination of possible actions in combination with different targets and give them some numerical value. 
+The values usually lie in a normalized range between [0, 1], with the highest scoring pair determining the final decision. 
+The functions for determining this score can be arbitrary and can provide scores > 1, though this rarely happens in the system.
+This knowledge can be used for enforcing a type of behavior, however, by providing some comparitively large value for a tuple.
+
+There are also different useful booleans which denote how the action chosen will be carried out and other useful parameters for utility computations:
+
+````c#
+public class PartyThinkParams
+{
+    ...
+    public float CurrentObjectiveValue;
+    public bool WillGatherAnArmy;
+    public bool DoNotChangeBehavior;
+    public float StrengthOfLordsWithoutArmy;
+    public float StrengthOfLordsWithArmy;
+    public float StrengthOfLordsAtSameClanWithoutArmy;
+    ....
+}
+````
 
 #### Registration
-This is a class that is available as a parameter through the usual principles of registration outlined for 
+PartyThinkParams are available as a parameter through the usual principles of registration outlined for 
 [CampaignBehaviors](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior).
 
 More specifically, we are interested in registering for:
@@ -113,12 +158,23 @@ void HourlyTickPartyAI(MobileParty party, PartyThinkParams partyThinkParams)
 ```
 
 #### Usage tips
+The nice effect of registering our methods through CampaignBehaviors is that our event listeners are always added to the bottom of the list of methods to be called.
+This means that we always see the results of all the previous methods that added values into the PartyThinkParams. 
+I.e we can have the final say over what the final result of partyThinkParams is.
 
+Therefore, we can easily:
+1. Override scores of previous behavior computations
+2. Add completely new scores
+3. Add scores which will are score higher than other calculated ones
 
+This means we can effectively achieve the same result as with the direct PartyAI approach, while not disabling behaviors like chasing or running from hostile parties or assisting friendly parties.
+
+The scores are recomputed every time the tick is called so any values to specific tuples will need to written again on every call to the registered method.
 
 ## PartyAI
 The simpler, but less organic way for controlling the MobileParty is by giving it direct commands through the PartyAI class stored in the public Ai variable.
 Due to the ticking done on most parties, as described above, these commands are quickly overridden by the normal AI ticking process.
+
 Therefore, if we wish to use this approach, we first need to disable the normal decision making process for the party with:
 
 ```c#
@@ -175,7 +231,7 @@ For example, most militias use this approach so they are removed from the AI com
 
 # Footnotes
 
-In truth the game engine uses the PartyAi class and MobileParty's available commands in order to give commands to the party once the tick cycle is completed.
+In truth the game engine uses the PartyAi class and MobileParty's available commands in order to give commands to the party once the AiHourlyTickEvent cycle is completed.
 The commands corresponding to the highest utility from PartyThinkParams are given using the same mechanisms outlined in [PartyAI](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty#partyai).
 The reason for keeping the two separate in this document is, that for practical purposes, we will be using one method or the other for writing our behaviors.
 However, it can be useful to know this when investigating some particular edge cases for party behaviors.
@@ -190,3 +246,7 @@ The MobileParty itself extends many useful classes and can be used for all types
     ITrackableCampaignObject,
     ITrackableBase
 ````
+
+The AiHourlyTickEvent is not a true "Hourly" tick event that ticks for every hour in the game.
+It is instead a PartialHourlyTickEvent which ticks as fast as possible, but AT MOST every hour.
+We should keep this in mind and try to avoid doing very expensive computations every tick.
