@@ -1,5 +1,3 @@
-#WIP
-
 A CampaignBehavior is a script that controls some aspect of the game on the Campaign map. 
 It can be anything ranging from enacting the results of discussions or engagements with settlements, to AI for controlling individual parties decisions.
 The menu systems and prompts are usually controlled separately from [#missing reference]().
@@ -47,12 +45,12 @@ public class YourNewCampaignBehavior : CampaignBehaviorBase {
 
     public override void RegisterEvents()
     {
-    CampaignEvents.DailyTickSettlementEvent.AddNonSerializedListener(this, DailyTickSettlement);
+       CampaignEvents.DailyTickSettlementEvent.AddNonSerializedListener(this, DailyTickSettlement);
     }
     
     private void DailyTickSettlement(Settlement settlement)
     {
-    // Your code for doing something with a settlement.
+    // Your code for doing something involving a settlement.
     }
 }
 ````

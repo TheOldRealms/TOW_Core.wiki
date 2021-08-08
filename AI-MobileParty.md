@@ -1,28 +1,192 @@
-#WIP
-
-The data system for MobileParty AI revolves primarily around inheritance from two classes: CampaignBehaviorBase and PartyComponent.
+The system for MobileParty AI revolves primarily around from two types of objects derived from: CampaignBehaviorBase and PartyComponent.
 
 Control of the MobileParty behavior can be managed with either direct control commands in the PartyAI class or using utility system provided through the PartyThinkParams available through the HourlyTickPartyAI campaign event.
 Either of the two should be used in conjunction with the ticking mechanisms available through [CampaignEvents](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior-Base#campaignevents).
 
 
+# Campaign Behavior
+All of the behaviors relating to a type of MobileParty should be stored as part of a single [CampaignBehavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior).
+This is not required from a technical standpoint, but it should be considered a VERY strict recommendation.
+Separating the code for controlling a single type of party into a behavior class makes it easier to manage the complexity of the internal behaviors.
+It also makes it easier to add or remove the behavior as necessary as well as refactor the code.
 
-### Table of Contents
+Note that this differentiates depending on what sort of behavior we want to add.
+It is possible that we want to describe a behavior that will augment the already existing system for ALL parties.
+In that case we should create a separate CampaignBehavior for a specific type of party behavior we wish add into the game.
 
 
 
-# Data objects
+# Party Component
+While the CampaignBehavior contains all the logic for deciding commands to be executed by the party, the PartyComponent contains data specific to the type of party.
+Moreover, using a specific subclass of PartyComponent determines the type of the MobileParty for the purposes of behavior.
 
-## Party Component
+Party components are all inherited from the PartyComponent class and MUST be present on the MobileParty.
 
-### Party creation
+````c#
+class CustomPartyComponent : PartyComponent
+````
+The PartyComponent plays an important role in many of the CampaignBehaviors. 
+As mentioned above, it is the basis for detecting the type of party 
+There are also important inheritors of this class used in many places by TaleWorlds CampaignBehaviors for calculating scores for the [PartyThinkParams](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty#partythinkparams).
+The different types supported by TaleWorlds are accessible as fields on the MobileParty object.
 
-## Campaign Behavior
+A short excerpt of the Component field logic with some of the more common party Components.
+````c#
+class MobileParty {
+    ....
+
+    public CaravanPartyComponent CaravanPartyComponent => this._partyComponent as CaravanPartyComponent;
+
+    public GarrisonPartyComponent GarrisonPartyComponent => this._partyComponent as GarrisonPartyComponent;
+
+    public WarPartyComponent WarPartyComponent => this._partyComponent as WarPartyComponent;
+
+    public VillagerPartyComponent VillagerPartyComponent => this._partyComponent as VillagerPartyComponent;
+
+    public CommonAreaPartyComponent CommonAreaPartyComponent => this._partyComponent as CommonAreaPartyComponent;
+
+    public BanditPartyComponent BanditPartyComponent => this._partyComponent as BanditPartyComponent;
+
+    public LordPartyComponent LordPartyComponent => this._partyComponent as LordPartyComponent;
+    
+    ....
+}
+````
+Which in turn are the basis for the checks determining the type of party in the numerous CampaignBehavior calculations throughout the codebase. 
+
+````c#
+class MobileParty {
+    ....
+
+    public bool IsLordParty => this.LordPartyComponent != null;
+
+    public bool IsVillager => this.VillagerPartyComponent != null;
+
+    public bool IsMilitia => this.MilitiaPartyComponent != null;
+
+    public bool IsCaravan => this.CaravanPartyComponent != null;
+
+    public bool IsGarrison => this.GarrisonPartyComponent != null;
+    
+    ....
+}
+````
+Therefore, if a party falls within the confines of a specific existing category in terms of behavior, we should use one of the existing components in order to create our parties.
+
+NB! The existing PartyComponents have internal constructors and therefore cannot be easily extended. Therefore if we need customized behavior of the existing types, we need to create them ourselves.
+
+## Party creation
+Party creation is usually managed through static methods on the respective component. 
+These creation methods are responsible for both the initialization and creation of the party as well as the component itself, attaching the two together in the process.
+An example is available in any of the party components by TaleWorlds or in ChaosRaidingPartyComponent [#ref required].
 
 
 
 # Control mechanisms
+We have two primary ways for controlling parties on the campaign map:
+the indirect way with PartyThinkParams and the more direct PartyAI class in conjunction with the MobileParty itself.
 
-## PartyAI
+Regardless of the method used, we will find that we need some sort of ticking method in order to regularly give and reassess commands for the party.
+
 
 ## PartyThinkParams
+
+PartyThinkParams is an object specific to a given MobileParty in the game. 
+Most parties are controlled using this mechanism.
+The PartyThinkParams object is passed through all the CampaignBehaviors that have registered for the _AiHourlyTickEvent_.
+
+Most importantly, each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained withing PartyThinkParams as follows.
+
+#### Registration
+This is a class that is available as a parameter through the usual principles of registration outlined for 
+[CampaignBehaviors](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior).
+
+More specifically, we are interested in registering for:
+
+```c#
+CampaignEvents.AiHourlyTickEvent.AddNonSerializedListener(this, HourlyTickPartyAI);
+```
+
+With the method signature: 
+```c#
+void HourlyTickPartyAI(MobileParty party, PartyThinkParams partyThinkParams)
+```
+
+#### Usage tips
+
+
+
+## PartyAI
+The simpler, but less organic way for controlling the MobileParty is by giving it direct commands through the PartyAI class stored in the public Ai variable.
+Due to the ticking done on most parties, as described above, these commands are quickly overridden by the normal AI ticking process.
+Therefore, if we wish to use this approach, we first need to disable the normal decision making process for the party with:
+
+```c#
+if (!mobileParty.Ai.DoNotMakeNewDecisions) 
+{
+    mobileParty.Ai.SetDoNotMakeNewDecisions(true);
+}
+```
+The primary effect of this is that the party will not be included in the normal AI process outlined in the section about PartyThinkParams.
+Note that this has some consequences which, depending on the circumstances, can be undesirable.
+For example, the party will not engage support friendly parties that in danger nor engage or run from hostile parties it comes across. 
+It will simply try to execute the given command as directly as possible, ignoring everything else.
+
+Once in this mode, the AI state should be set as follows. 
+
+```c#
+mobileParty.Ai.SetAIState(AIState.PatrollingAroundLocation); //More examples in the AIState enum
+```
+
+The command to execute comes from the mobile party itself. 
+Here are a few examples. Explore the MobileParty class for other available commands.
+
+```c#
+mobileParty.SetMovePatrolAroundSettlement(settlement);
+mobileParty.SetMoveBesiegeSettlement(settlement);
+mobileParty.SetMoveDefendSettlement(settlement);
+mobileParty.SetMoveGoToSettlement(settlement);
+mobileParty.SetMoveGoToPoint(Vec2);
+mobileParty.SetMovePatrolAroundPoint(Vec2);
+mobileParty.SetModeHold();
+mobileParty.SetMoveEngageParty(targetParty);
+```
+
+In general this method is preferred for very simple scripted behaviors for quests or other types of events which do not need to interact with the rest of the game's systems.
+Another use-case is giving initial commands, such that parties do not stand around until their first AiTick cycle takes over and makes them act normally. 
+
+## Disabling AI
+In addition to DoNotMakeNewDecisions there is way of toggling AI on and off completely for MobileParties: 
+
+```c#
+mobileParty.Ai.DisableAI();
+mobileParty.Ai.EnableAI();
+```
+Or the timed variant :
+```c#
+mobileParty.Ai.DisableForHours(int);
+```
+
+This means that the party wont respond to either type of input outline above.
+The party will simply stand on the map, or stay in any settlement they were in before the command was given.
+It will be able to respond to dialogue initiation or participate in battles if part of a garrison.
+For example, most militias use this approach so they are removed from the AI computation cycles and simply stay in their respective settlements.
+
+
+# Footnotes
+
+In truth the game engine uses the PartyAi class and MobileParty's available commands in order to give commands to the party once the tick cycle is completed.
+The commands corresponding to the highest utility from PartyThinkParams are given using the same mechanisms outlined in [PartyAI](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty#partyai).
+The reason for keeping the two separate in this document is, that for practical purposes, we will be using one method or the other for writing our behaviors.
+However, it can be useful to know this when investigating some particular edge cases for party behaviors.
+
+The MobileParty itself extends many useful classes and can be used for all types of computations
+
+````c#
+ public sealed class MobileParty : 
+    CampaignObjectBase,
+    ILocatable<MobileParty>,
+    IMapPoint,
+    ITrackableCampaignObject,
+    ITrackableBase
+````
