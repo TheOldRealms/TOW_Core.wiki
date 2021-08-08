@@ -129,22 +129,22 @@ AiBehavior denotes the considered behavior.
 
 IMapPoint a denotes the targeted object. It can be anything that implements the interface, like a Settlement or MobileParty.
 
-Each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
+Essentially the system considers a large combination of possible actions in combination with different targets and calculates some scalar value to represent them. 
+The values usually lie in a normalized range between [0, 1], with the highest scoring pair determining the final decision. 
+The functions for determining this score can be arbitrary and can provide scores > 1, though this happens rarely.
+This knowledge can be used for enforcing a type of behavior by providing some comparatively large value for a tuple.
+
+Each of the CampainBehaviors adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
 ````c#
     partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(settlement, AiBehavior.RaidSettlement)] = 0.6f;
     partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(mobileParty, AiBehavior.EscortParty)] = 0.9f;
 ````
-_*NB!!! Be careful of which combinations you use when adding new scores. 
-While scores are recomputed every tick they are not removed! 
-If in the above example the "settlement" is a castle, it will cause crashes in some of the AI computations by Taleworlds!
-This is because only Villages can be raided in the game logic and will cause NullPointerExceptions when Raids are being evaluated for AI score calculations.*_
+_*NB!!! Be careful of which combinations you use when adding new scores.
+While scores are recomputed every tick, they are not removed from the map!
+If in the above example the "settlement" happens to be a castle, it will cause crashes in some of the CampaignBehaviors from TaleWorlds!
+This is because only Villages can be raided in the game logic and will cause NullPointerExceptions when Raids are being evaluated on Castles for AI score calculations.*_
 
-Therefore we consider a large combination of possible actions in combination with different targets and give them some numerical value. 
-The values usually lie in a normalized range between [0, 1], with the highest scoring pair determining the final decision. 
-The functions for determining this score can be arbitrary and can provide scores > 1, though this rarely happens in the system.
-This knowledge can be used for enforcing a type of behavior, however, by providing some comparitively large value for a tuple.
-
-There are also different useful booleans which denote how the action chosen will be carried out and other useful parameters for utility computations:
+There are also different useful booleans which denote how the chosen action will be carried out. There are some other useful parameters for utility computations as well:
 
 ````c#
 public class PartyThinkParams
@@ -160,34 +160,34 @@ public class PartyThinkParams
 }
 ````
 
-#### Registration
+#### Event Registration
 PartyThinkParams are available as a parameter through the usual principles of registration outlined for 
 [CampaignBehaviors](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior).
 
-More specifically, we are interested in registering for:
+More specifically, the PartyThinkParams can be accessed by registering for:
 
 ```c#
 CampaignEvents.AiHourlyTickEvent.AddNonSerializedListener(this, HourlyTickPartyAI);
 ```
 
-With the method signature: 
+For a method with the following signature: 
 ```c#
 void HourlyTickPartyAI(MobileParty party, PartyThinkParams partyThinkParams)
 ```
 
 #### Usage tips
-The nice effect of registering our methods through CampaignBehaviors is that our event listeners are always added to the bottom of the list of methods to be called.
+The nice effect of registering our methods through CampaignBehaviors is that our event listeners are always added to the bottom of the list of methods all the methods called for a AiHourlyTickEvent.
 This means that we always see the results of all the previous methods that added values into the PartyThinkParams. 
-I.e we can have the final say over what the final result of partyThinkParams is.
+I.e we can have the final say over what the final result of PartyThinkParams is.
 
 Therefore, we can easily:
 1. Override scores of previous behavior computations
-2. Add completely new scores
-3. Add scores which will are score higher than other calculated ones
+2. Add completely new scores, without worrying whether they will be changed
+3. Add scores which are higher than other calculated ones
 
 This means we can effectively achieve the same result as with the direct PartyAI approach, while not disabling behaviors like chasing or running from hostile parties or assisting friendly parties.
 
-The scores are recomputed every time the tick is called so any values to specific tuples will need to written again on every call to the registered method.
+The scores are recomputed every time the tick is called so any values will need to written again on every call to the registered method.
 
 ## PartyAI
 The simpler, but less organic way for controlling the MobileParty is by giving it direct commands through the PartyAI class stored in the public Ai variable.
@@ -212,7 +212,8 @@ Once in this mode, the AI state should be set as follows.
 mobileParty.Ai.SetAIState(AIState.PatrollingAroundLocation); //More examples in the AIState enum
 ```
 
-The command to execute comes from the mobile party itself. 
+The command to execute is issued to the MobileParty object itself. 
+
 Here are a few examples. Explore the MobileParty class for other available commands.
 
 ```c#
@@ -226,11 +227,12 @@ mobileParty.SetMoveModeHold();
 mobileParty.SetMoveEngageParty(targetParty);
 ```
 
-In general this method is preferred for very simple scripted behaviors for quests or other types of events which do not need to interact with the rest of the game's systems.
-Another use-case is giving initial commands, such that parties do not stand around until their first AiTick cycle takes over and makes them act normally. 
+In general this method is preferred for very simple scripted behaviors, like quests or other types of events which do not need to interact with the rest of the game's systems.
+Another use-case is giving initial commands, such that parties do not stand around until their first AITick cycle takes over and makes them act normally. 
+In that latter case we can skip disabling the decision making.
 
 ## Disabling AI
-In addition to DoNotMakeNewDecisions there is way of toggling AI on and off completely for MobileParties: 
+In addition to DoNotMakeNewDecisions there is another way of toggling AI on and off completely for MobileParties: 
 
 ```c#
 mobileParty.Ai.DisableAI();
@@ -241,7 +243,7 @@ Or the timed variant :
 mobileParty.Ai.DisableForHours(int);
 ```
 
-This means that the party wont respond to either type of input outline above.
+This means that the party wont respond to either type of input outlined above.
 The party will simply stand on the map, or stay in any settlement they were in before the command was given.
 It will be able to respond to dialogue initiation or participate in battles if part of a garrison.
 For example, most militias use this approach so they are removed from the AI computation cycles and simply stay in their respective settlements.
