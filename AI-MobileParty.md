@@ -204,7 +204,7 @@ mobileParty.SetMoveDefendSettlement(settlement);
 mobileParty.SetMoveGoToSettlement(settlement);
 mobileParty.SetMoveGoToPoint(Vec2);
 mobileParty.SetMovePatrolAroundPoint(Vec2);
-mobileParty.SetModeHold();
+mobileParty.SetMoveModeHold();
 mobileParty.SetMoveEngageParty(targetParty);
 ```
 
