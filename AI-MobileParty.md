@@ -113,8 +113,6 @@ PartyThinkParams is an object specific to a given MobileParty in the game.
 Most parties are controlled using this Class and the related ticking mechanism.
 The PartyThinkParams object is passed through all the CampaignBehaviors that have registered for the _AiHourlyTickEvent_.
 
-The object essentially amount to a list of utility scores for pairs of AIBehaviorTuple<AiBehavior, IMapPoint>.
-
 ```c# 
 public class PartyThinkParams
 {
@@ -125,8 +123,11 @@ public class PartyThinkParams
     ...
 }
 ```
+The object AIBehaviorTuple essentially amount to a list of utility scores for pairs of <AiBehavior, IMapPoint>.
+
 AiBehavior denotes the considered behavior.
-IMapPoint a denotes a targeted object
+
+IMapPoint a denotes the targeted object. It can be anything that implements the interface, like a Settlement or MobileParty.
 
 Each of the behavior classes adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
 ````c#
