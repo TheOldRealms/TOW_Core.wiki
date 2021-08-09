@@ -84,7 +84,7 @@ An example is available in any of the party components by TaleWorlds or in Chaos
 
 The component also contains all the initialization code which determines the party template (XML), size, clan etc.
 An example from ChaosRaidingPartyComponent.
-`````c#
+````c#
 private void InitializeChaosRaidingParty(MobileParty mobileParty, int partySize)
 {
     PartyTemplateObject chaosPartyTemplate = Campaign.Current.ObjectManager.GetObject<PartyTemplateObject>("chaos_cultists");
@@ -97,7 +97,34 @@ private void InitializeChaosRaidingParty(MobileParty mobileParty, int partySize)
     mobileParty.ItemRoster.Add(new ItemRosterElement(DefaultItems.Meat, MBRandom.RandomInt(partySize * 10, partySize * 20)));
     mobileParty.SetPartyUsedByQuest(true);
 }
-`````
+
+````
+The name displayed on the campaign view for the party is determined by the following method.
+````c#
+ public class ChaosRaidingPartyComponent : WarPartyComponent
+    {
+    ...
+    [CachedData] private TextObject _cachedName;
+    
+    ...
+    
+    public override TextObject Name
+    {
+        get
+        {
+            if (_cachedName == null)
+            {
+                _cachedName = new TextObject("Chaos Raiders");
+            }
+            return _cachedName;
+        }
+    }
+    
+    ...
+}
+````
+Note that TaleWorlds usually caches the name. 
+So that is the recommended practice in our project as well.
 
 # Control mechanisms
 We have two primary ways of controlling parties on the campaign map:
@@ -113,7 +140,7 @@ PartyThinkParams is an object specific to a given MobileParty in the game.
 Most parties are controlled using this Class and the related ticking mechanism.
 The PartyThinkParams object is passed through all the CampaignBehaviors that have registered for the _AiHourlyTickEvent_.
 
-```c# 
+````c# 
 public class PartyThinkParams
 {
     ...
@@ -122,7 +149,8 @@ public class PartyThinkParams
     
     ...
 }
-```
+````
+
 The object AIBehaviorTuple essentially amount to a list of utility scores for pairs of <AiBehavior, IMapPoint>.
 
 AiBehavior denotes the considered behavior.
@@ -134,7 +162,7 @@ The values usually lie in a normalized range between [0, 1], with the highest sc
 The functions for determining this score can be arbitrary and can provide scores > 1, though this happens rarely.
 This knowledge can be used for enforcing a type of behavior by providing some comparatively large value for a tuple.
 
-Each of the CampainBehaviors adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
+Each of the CampaignBehaviors adds calculation results into the AIBehaviorScores dictionary contained within PartyThinkParams as follows.
 ````c#
     partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(settlement, AiBehavior.RaidSettlement)] = 0.6f;
     partyThinkParams.AIBehaviorScores[new AIBehaviorTuple(mobileParty, AiBehavior.EscortParty)] = 0.9f;
