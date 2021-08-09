@@ -127,6 +127,8 @@ The name displayed on the campaign view for the party is determined by the follo
 Note that TaleWorlds usually caches the name. 
 So that is the recommended practice in our project as well.
 
+
+
 # Control mechanisms
 We have two primary ways of controlling parties on the campaign map:
 the indirect way with PartyThinkParams and the more direct PartyAI class in conjunction with the MobileParty itself.
