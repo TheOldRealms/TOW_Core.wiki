@@ -102,8 +102,9 @@ private void InitializeChaosRaidingParty(MobileParty mobileParty, int partySize)
 The name displayed on the campaign view for the party is determined by the following method.
 ````c#
  public class ChaosRaidingPartyComponent : WarPartyComponent
-    {
+{
     ...
+    
     [CachedData] private TextObject _cachedName;
     
     ...
