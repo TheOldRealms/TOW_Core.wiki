@@ -154,7 +154,7 @@ public class PartyThinkParams
 }
 ````
 
-The object AIBehaviorTuple essentially amount to a list of utility scores for pairs of <AiBehavior, IMapPoint>.
+The object AIBehaviorTuple is essentially a list of utility scores for pairs of <AiBehavior, IMapPoint>.
 
 AiBehavior denotes the considered behavior.
 
