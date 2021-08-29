@@ -17,3 +17,7 @@ public class MyConsoleCommands
         }
 }
 ```
+To call this command in game press "Alt + `" and type "category.command_name" arguments got to be separeted by "space" if they are necessary. 
+
+### Important: 
+1. Method marked with attribute got to be static (otherwise you won't see it in console)
