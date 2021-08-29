@@ -11,7 +11,8 @@
    * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty)
    * Clan
    * Kingdom
-
+3. Custom console commands
+   * [Custom console commands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Custom-Console-Commands)
 ## Campaign
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
 
