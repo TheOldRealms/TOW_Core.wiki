@@ -29,4 +29,4 @@ if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
                 return CampaignCheats.ErrorType;
 ```
 
-### That's all. Don't forget you are wonderful ;D
+**That's all. Don't forget you are wonderful ;D**
