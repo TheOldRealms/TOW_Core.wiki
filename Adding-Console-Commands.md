@@ -5,7 +5,6 @@ Usage is prety simple so lets look at the example:
 
 
 [CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "command_category")]
-
         public static string SomeConsoleMethod(List<string> consoleArguments)
         {
 
