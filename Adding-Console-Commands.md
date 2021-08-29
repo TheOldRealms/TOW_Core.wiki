@@ -6,7 +6,7 @@ Usage is prety simple so lets look at the example:
 ````c#
 public class MyConsoleCommands
 {
-        [CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "command_category")]
+        [CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "category")]
         public static string SomeConsoleMethod(List<string> consoleArguments)
         {
             DoSomethingWith(consoleArguments);
