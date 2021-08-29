@@ -28,5 +28,7 @@ To call this command in game press "Alt + `" and type "category.command_name" ar
 if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
                 return CampaignCheats.ErrorType;
 ```
+### Recomendations
+1. It's better not to spoil methods of classes of your feature by unnecessary signatures for console comands(if it is even possible),better add separate class to wrap needed methods in static methods with console command attributes.
 
 **That's all. Don't forget you are wonderful ;D**
