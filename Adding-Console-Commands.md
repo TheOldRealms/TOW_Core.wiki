@@ -20,4 +20,10 @@ public class MyConsoleCommands
 To call this command in game press "Alt + `" and type "category.command_name" arguments got to be separeted by "space" if they are necessary. 
 
 ### Important: 
-1. Method marked with attribute got to be static (otherwise you won't see it in console)
+1. Method marked with attribute got to be static (otherwise you won't see the command in console)
+2. Method got to take List<string> as argument, even if you don't need arguments in your case (game will crash on load if method won't have parameters)
+3. Method got to return string for some console output (otherwise you won't see the command in console)
+4. If your command is not supposed to work outside of game campaing, add this to the beginning of method (without this it is possible to crash game from menu):
+` if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
+                return CampaignCheats.ErrorType;
+`
