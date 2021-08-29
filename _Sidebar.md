@@ -12,7 +12,7 @@
    * Clan
    * Kingdom
 3. Console
-   * [Adding console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Adding-Console-Commands)
+   * [Adding console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Adding-console-commands)
 ## Campaign
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
 
