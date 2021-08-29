@@ -3,7 +3,9 @@ Talewords got attribute to mark methods with fitting signature usable from conso
 
 Usage is prety simple so lets look at the example:
 
-`c#
+````c#
+public class MyConsoleCommands
+{
 [CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "command_category")]
         public static string SomeConsoleMethod(List<string> consoleArguments)
         {
@@ -13,4 +15,5 @@ Usage is prety simple so lets look at the example:
             return consoleOutput;
 
         }
-`
+}
+````
