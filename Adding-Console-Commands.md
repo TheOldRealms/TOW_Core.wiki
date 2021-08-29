@@ -6,14 +6,13 @@ Usage is prety simple so lets look at the example:
 ````c#
 public class MyConsoleCommands
 {
-[CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "command_category")]
+        [CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "command_category")]
         public static string SomeConsoleMethod(List<string> consoleArguments)
         {
-
             DoSomething(consoleArguments);
 
+            var consoleOutput = "Hello world!";
             return consoleOutput;
-
         }
 }
 ````
