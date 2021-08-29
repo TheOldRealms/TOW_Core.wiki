@@ -9,7 +9,7 @@ public class MyConsoleCommands
         [CommandLineFunctionality.CommandLineArgumentFunction("name_of_command", "command_category")]
         public static string SomeConsoleMethod(List<string> consoleArguments)
         {
-            DoSomething(consoleArguments);
+            DoSomethingWith(consoleArguments);
 
             var consoleOutput = "Hello world!";
             return consoleOutput;
