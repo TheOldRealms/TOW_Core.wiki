@@ -28,3 +28,5 @@ To call this command in game press "Alt + `" and type "category.command_name" ar
 if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
                 return CampaignCheats.ErrorType;
 ```
+
+That's all. Don't forget you are wonderful ;D
