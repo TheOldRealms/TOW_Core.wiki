@@ -15,4 +15,4 @@
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
 
 ## Other
-1. [Console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Console-Commands)
+1. [Console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Other-ConsoleCommands)
