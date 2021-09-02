@@ -11,10 +11,10 @@
    * [MobileParty](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/AI-MobileParty)
    * Clan
    * Kingdom
-3. Console
-   * [Adding console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Adding-Console-Commands)
 ## Campaign
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
+## Console
+1. [Adding console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Adding-Console-Commands)
 
 
 ## Other
