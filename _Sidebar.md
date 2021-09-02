@@ -13,9 +13,6 @@
    * Kingdom
 ## Campaign
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
-## Console
-1. [Adding console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Adding-Console-Commands)
-
 
 ## Other
-1. [Example Entry](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
+1. [Console comands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Console-Commands)
