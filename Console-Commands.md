@@ -1,5 +1,5 @@
 # Adding console commands:
-Talewords has provided an attribute to mark methods with fitting signature usable from console:
+Talewords has provided an attribute to mark methods with fitting signatures as usable from console:
 
 `[TaleWorlds.Library.CommandLineFunctionality.CommandLineFunction(string name, string groupname)]`
 
