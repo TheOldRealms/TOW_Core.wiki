@@ -20,3 +20,7 @@
 
 ## Other
 1. [Console commands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Other-ConsoleCommands)
+
+
+## Known Issues
+Bugs and Crash
