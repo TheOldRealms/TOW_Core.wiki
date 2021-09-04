@@ -1,4 +1,4 @@
-![Test](https://imgur.com/5m25RgI)
+![Test](https://i.imgur.com/5m25RgI.jpg)
 
 This Crash appears whenever an Error appeared, and the Prenative module was not able to change back the changes to the original files.
 
