@@ -24,4 +24,4 @@
 
 ## Known Issues
 - Bugs and Crash
- * [Unrecognized combat voice path](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Unrecognized-combat-Voice-Path-(Crash)
+ * [Unrecognized combat voice path](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Unrecognized-combat-Voice-Path-(Crash))
