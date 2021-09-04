@@ -23,4 +23,4 @@
 
 
 ## Known Issues
-1. Bugs and Crash
+- Bugs and Crash
