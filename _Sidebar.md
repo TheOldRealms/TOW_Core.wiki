@@ -1,4 +1,5 @@
 ## [Home](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
+## [Release Notes](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki)
 
 ## AI
 1. Campaign AI
