@@ -26,3 +26,5 @@
 ## Known Issues
 - Crashes
   * [Unrecognized combat voice path](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Unrecognized-combat-Voice-Path-(Crash))
+- Bugs
+  * [Long/Frozen loading screens](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Stuck-%7C-Frozen-on-Battle-loading-screen)
