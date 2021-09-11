@@ -57,3 +57,7 @@ public static void DeleteVMLayer()
   customUnitVM = null;
 }
 ````
+
+
+# GUI Prefab xml
+now in your Mount & Blade II Bannerlord\Modules\MyModule\GUI\Prefabs folder, create an new xml file.  The name needs to be the same as the string you passed into layer.LoadMovie
