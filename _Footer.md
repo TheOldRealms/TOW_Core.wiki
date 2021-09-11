@@ -1,0 +1,2 @@
+To start off I am going to make a new Campaign Behavior class and add an instance of it to my submodule class and override the two methods inherited from CampaignBehaviorBase.  I am also going to create a custom class extending ViewModel, but for now nothing more needs to be done with that class
+`public class CustomUnitsVM : ViewModel { }`
