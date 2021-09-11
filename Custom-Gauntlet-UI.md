@@ -102,3 +102,11 @@ Here is a basic starter template you can use for your xml prefab
 	</Window>
 </Prefab>
 ```
+
+If you are already familiar with HTML then most of the attributes shouldn't be hard to understand.
+
+Note that the close button has a click command associated with it 
+`
+Command.Click="Close"
+`
+The value of this attribute needs to be the same as the function name of a function defined in the corresponding ViewModel class
