@@ -109,7 +109,7 @@ Note that the close button has a click command associated with it
 `
 Command.Click="Close"
 `
-The value of this attribute needs to be the same as the function name of a function defined in the corresponding ViewModel class
+The value of this attribute needs to be the same as the function name of a function defined in the corresponding ViewModel class.
 Therefor in our custom ViewModel class we need to add the following function
 
 ````cs
