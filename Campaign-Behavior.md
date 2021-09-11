@@ -74,11 +74,13 @@ This function is used to store the value of variables between game saves and loa
 
 Here is an example
 
-`        public override void SyncData(IDataStore dataStore)
-        {
-            dataStore.SyncData<Dictionary<string, CustomUnit>>("_custom_units", ref CustomUnits);
-            dataStore.SyncData<bool>("_gear_restriction", ref _disable_gear_restriction);
-            dataStore.SyncData<bool>("_skill_total_restriction", ref _disable_skill_total_restriction);
-            dataStore.SyncData<bool>("_skill_cap_restriction", ref _disable_skill_cap_restriction);
-        }`
+````c#     
+public override void SyncData(IDataStore dataStore)
+{
+    dataStore.SyncData<Dictionary<string, CustomUnit>>("_custom_units", ref CustomUnits);
+    dataStore.SyncData<bool>("_gear_restriction", ref _disable_gear_restriction);
+    dataStore.SyncData<bool>("_skill_total_restriction", ref _disable_skill_total_restriction);
+    dataStore.SyncData<bool>("_skill_cap_restriction", ref _disable_skill_cap_restriction);
+}
+````
  The syncData function for the datastore can store any types including custom classes, enumerations, and containers.  The two arguments are an unique key string to store the data under and the variable in the class you are storing passed in as a reference   
