@@ -16,6 +16,9 @@
 ## Campaign
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
 
+## Gauntlet UI
+1. [AgentComponent](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Custom-Gauntlet-UI)
+
 ## Mission
 1. [AgentComponent](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Mission-AgentComponent)
 
