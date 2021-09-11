@@ -16,3 +16,44 @@ private static GauntletLayer layer;
 private static GauntletMovie gauntletMovie;
 private static CustomUnitsVM customUnitVM;
 ````
+
+Now I add the 2 functions for creating and destroying the UI layer
+
+````cs
+public static void CreateVMLayer(string unitId)
+{
+  if (layer != null) // prevent creating multiple instances of the same UI layer
+  {
+    return;
+  }
+  layer = new GauntletLayer(1000); //the value passed in can be thought of as a Z value in the html, used for determining which layer goes on top when multiple UIs are open
+  if (customUnitVM == null)
+  {
+    customUnitVM = new CustomUnitsVM();
+  }
+  customUnitVM.RefreshValues();
+  gauntletMovie = (GauntletMovie)layer.LoadMovie("CustomUnits", (ViewModel)customUnitVM); //the first parameter string must match the file name of your xml prefab file
+  layer.InputRestrictions.SetInputRestrictions();//prevents stuffs like pressing N to open encyclopedia while this UI screen is open
+  ScreenManager.TopScreen.AddLayer((ScreenLayer)layer);
+  layer.IsFocusLayer = true;
+  ScreenManager.TrySetFocus((ScreenLayer)layer);
+}
+
+public static void DeleteVMLayer()
+{
+  ScreenBase topScreen = ScreenManager.TopScreen;
+  if (layer != null) //prevent crashes when deleting a null layer
+  {
+    layer.InputRestrictions.ResetInputRestrictions(); //hot keys for things like encyclopedia works again
+    layer.IsFocusLayer = false;
+    if (gauntletMovie != null)
+    {
+      layer.ReleaseMovie(gauntletMovie);
+    }
+    topScreen.RemoveLayer((ScreenLayer)layer);
+  }
+  layer = null;
+  gauntletMovie = null;
+  customUnitVM = null;
+}
+````
