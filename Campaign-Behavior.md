@@ -83,4 +83,28 @@ public override void SyncData(IDataStore dataStore)
     dataStore.SyncData<bool>("_skill_cap_restriction", ref _disable_skill_cap_restriction);
 }
 ````
- The syncData function for the datastore can store any types including custom classes, enumerations, and containers.  The two arguments are an unique key string to store the data under and the variable in the class you are storing passed in as a reference   
+ The syncData function for the datastore can store any types including custom classes, enumerations, and containers.  The two arguments are an unique key string to store the data under and the variable in the class you are storing passed in as a reference  
+
+## Save definer
+Do note if you are storing custom types or containers that are not used by the base game you will need to create a save definer class.  If you are getting a save error in game, then the causes is mostly likely due to the lack of a save definer for your custom types
+
+````c#
+    public class SaveDefiner : SaveableTypeDefiner
+    {
+        public SaveDefiner() : base(1436500005)
+        {
+        }
+
+        protected override void DefineClassTypes()
+        {
+            this.AddClassDefinition(typeof(CustomUnit), 1);
+        }
+
+        protected override void DefineContainerDefinitions()
+        {
+            this.ConstructContainerDefinition(typeof(Dictionary<string, CustomUnit>));
+        }
+    }
+```` 
+
+The int passed to the base constructor just has to be an unique value but chances are if you type in a value at random it mostly will not conflict with anything else
