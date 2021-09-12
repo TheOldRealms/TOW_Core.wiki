@@ -119,4 +119,14 @@ public void Close()
 }
 ````
 
-This is the same DeleteVMLayer function we wrote ealier
+This is the same DeleteVMLayer function we wrote earlier
+
+## Passing data from the ViewModel to the Prefab
+
+from earlier we can see that it is very easy to set text to a static value such as with the title text from ealier
+
+````xml
+<RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Center" PositionYOffset="-25" Brush="Recruitment.Popup.Title.Text" Brush.FontSize="46" IsDisabled="true" Text="Title" />
+````
+
+But to have the text display a dynamic value we need to pass the information from the corresponding ViewModel class
