@@ -175,3 +175,5 @@ public override void RefreshValues()
   this.Title = "New Title";
 }
 ````
+
+This method can passing data from the ViewModel to the GUI prefab can be done with other attributes as well even the ones that expects a value other than a string such as the "IsVisible" attribute.  Just make sure the return type of the function makes sense with what the value of the attribute should be.
