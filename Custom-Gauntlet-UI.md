@@ -155,9 +155,22 @@ public string Title
     if (value != this._title)
     {
       this._title= value;
-      base.OnPropertyChangedWithValue(value, "Titke");
+      base.OnPropertyChangedWithValue(value, "Title");
     }
   }
 }
 ````
 
+In the constructor for the ViewModel and in the overriden RefreshValues function you want to assign Title a value
+````
+public CustomUnitsVM()
+{
+  This.Title = "Old Title";
+}
+
+public override void RefreshValues()
+{
+  base.RefreshValues();
+  this.Title = "New Title";
+}
+````
