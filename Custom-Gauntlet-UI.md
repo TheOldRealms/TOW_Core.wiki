@@ -130,3 +130,34 @@ from earlier we can see that it is very easy to set text to a static value such 
 ````
 
 But to have the text display a dynamic value we need to pass the information from the corresponding ViewModel class
+First we need to change the value of the attribute in the GUI prefab xml
+
+````xml
+Text="@Title"
+````
+
+The @ symbol here indicates that instead of displaying the value as a literal string it will try to get the return value of a function in our ViewModel class with the same name
+
+so in our ViewModel class we would need to add something such as
+
+````cs
+private string _title;
+
+[DataSourceProperty]
+public string Title
+{
+  get
+  {
+    return this._title;
+  }
+  set
+  {
+    if (value != this._title)
+    {
+      this._title= value;
+      base.OnPropertyChangedWithValue(value, "Titke");
+    }
+  }
+}
+````
+
