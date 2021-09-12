@@ -162,7 +162,8 @@ public string Title
 ````
 
 In the constructor for the ViewModel and in the overriden RefreshValues function you want to assign Title a value
-````
+
+````cs
 public CustomUnitsVM()
 {
   This.Title = "Old Title";
