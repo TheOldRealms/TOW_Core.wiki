@@ -200,3 +200,13 @@ public void ExecuteEndHint()
   InformationManager.HideInformations();
 }
 ````
+
+## Images
+
+To add images make use of the sprite attribute 
+
+````xml
+Sprite="BlankWhiteSquare_9"
+````
+
+This works with both native sprites and custom sprites added in custom sprite sheets
