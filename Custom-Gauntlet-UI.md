@@ -177,3 +177,26 @@ public override void RefreshValues()
 ````
 
 This method can passing data from the ViewModel to the GUI prefab can be done with other attributes as well even the ones that expects a value other than a string such as the "IsVisible" attribute.  Just make sure the return type of the function makes sense with what the value of the attribute should be.
+
+##Tooltips
+
+Tooltips can be added my making use of the following attributes
+
+````xml
+Command.HoverBegin="ExecuteBeginHint" 
+Command.HoverEnd="ExecuteEndHint"
+````
+
+Like with the click command attribute the value corresponds to the name of the function in the corresponding ViewModel class
+
+````cs
+public void ExecuteBeginHint()
+{
+  InformationManager.AddHintInformation("This is a tooltip");
+}
+
+public void ExecuteEndHint()
+{
+  InformationManager.HideInformations();
+}
+````
