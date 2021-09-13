@@ -1,6 +1,6 @@
 In the following known issues and potential fixes are listed
 
-###Crashes
+### Crashes
 
 
-###Performance Issues
+### Performance Issues
