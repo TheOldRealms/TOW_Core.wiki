@@ -26,7 +26,7 @@
 1. [Console commands](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Other-ConsoleCommands)
 
 
-## Known Issues
+## [Known Issues] (https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Known-Issues)
 - Crashes
   * [Unrecognized combat voice path](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Unrecognized-combat-Voice-Path-(Crash))
 - Bugs
