@@ -16,6 +16,9 @@
 ## Campaign
 1. [Campaign Behavior](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Campaign-Behavior)
 
+## Quests
+1. [Quest Behavior]()
+
 ## Gauntlet UI
 1. [Gauntlet UI](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Custom-Gauntlet-UI)
 
