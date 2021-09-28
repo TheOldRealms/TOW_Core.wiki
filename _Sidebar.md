@@ -18,6 +18,7 @@
 
 ## Quests
 1. [Quest Behavior]()
+2. [Custom Events](https://github.com/TheOldRealms/TOW_Core/wiki/Custom-Event-Example)
 
 ## Gauntlet UI
 1. [Gauntlet UI](https://github.com/WarhammerTheOldWorld/TOW_Core/wiki/Custom-Gauntlet-UI)
